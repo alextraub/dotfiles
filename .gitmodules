@@ -13,3 +13,6 @@
 [submodule "zsh"]
 	path = zsh
 	url = https://github.com/alextraub/dotfiles-zsh.git
+[submodule "qs"]
+	path = qs
+	url = https://github.com/alextraub/dotfiles-qs.git
