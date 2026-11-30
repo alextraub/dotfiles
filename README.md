@@ -9,31 +9,22 @@ Arch / CachyOS desktop: Hyprland with a Quickshell desktop shell, Ghostty, zsh a
 | [`ghostty`](ghostty) | The Ghostty terminal and its cursor shader | [ghostty/DEPENDENCIES.md](ghostty/DEPENDENCIES.md) |
 | [`nvim`](nvim) | Neovim (lazy.nvim, LSP via Mason, treesitter) | [nvim/DEPENDENCIES.md](nvim/DEPENDENCIES.md) |
 | [`hyprland`](hyprland) | Hyprland (Lua config), hypridle, the Vicinae launcher and the session's autostarts | [hyprland/DEPENDENCIES.md](hyprland/DEPENDENCIES.md) |
-| [`qs`](qs) (private) | The desktop shell, built with Quickshell. So far it provides a floating bar with the Hyprland workspaces and the time | [qs/DEPENDENCIES.md](qs/DEPENDENCIES.md) |
+| [`qs`](qs) | The desktop shell, built with Quickshell: a floating bar with the Hyprland workspaces, the time and what's playing, volume and brightness OSDs, notifications, and the polkit password prompt | [qs/DEPENDENCIES.md](qs/DEPENDENCIES.md) |
 
 Every module works on its own. The app modules read pywal16's output in `~/.cache/wal/` when it exists and fall back to default colors when it doesn't, so `theming` is optional.
 
 ## Get the repo
 
-Every repo is public except `qs`, which is private. With access to it, authenticate first and clone everything:
+Every repo is public, so no login is needed. Clone everything:
 
 ```sh
-gh auth login && gh auth setup-git
 git clone --recurse-submodules https://github.com/alextraub/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 # Already cloned without --recurse-submodules:
 git submodule update --init
 ```
 
-Without access, `--recurse-submodules` fails on `qs`. Clone without it and fetch the public modules by name; no login is needed, and the `qs` folder stays empty:
-
-```sh
-git clone https://github.com/alextraub/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-git submodule update --init theming zsh ghostty nvim hyprland
-```
-
-The `hyprland` module works without `qs`: the session then runs without a desktop shell.
+To fetch only some modules, name them: `git submodule update --init zsh nvim`. The `hyprland` module works without `qs`: the session then runs without a desktop shell.
 
 The docs assume `~/dotfiles`, but nothing in the configs depends on the path; any folder inside `~` works. Stow creates relative links, so moving the repo after stowing breaks them: unstow first (`stow -D`), move it, then stow again.
 
@@ -60,7 +51,7 @@ Order:
 3. **`ghostty`**.
 4. **`nvim`**: the first launch downloads plugins, parsers and language servers.
 5. **`hyprland`**: its doc's Required table covers the whole session, including the apps the other modules configure. The monitor names in `hyprland.lua` and `modules/roles.lua` belong to the original machine; on another machine, replace them with the output of `hyprctl monitors` (or leave the catch-all rule to handle every monitor).
-6. **`qs`** (private; skip it without access): the desktop shell. Needs the `hyprland` module, which starts it and points it at this repo's files.
+6. **`qs`**: the desktop shell. Needs the `hyprland` module, which starts it and points it at this repo's files.
 7. **`theming`, the remaining packages** (`firefox`, `gtk`, `qtengine`, `vesktop`, `vicinae`): stow only those whose app is installed, and do each one's manual step in the table.
 8. **Apply a colorscheme**, which every stowed hook then picks up:
    ```sh
