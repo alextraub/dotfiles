@@ -4,7 +4,7 @@ Arch / CachyOS desktop: Hyprland with a Quickshell desktop shell, Ghostty, zsh a
 
 | Module | What it configures | Setup doc |
 |---|---|---|
-| [`theming`](theming) | pywal16 (`wal`) and its reload hooks, plus the theming of apps with no other config here: Firefox, GTK, Qt (qtengine), Vesktop, Vicinae | [theming/DEPENDENCIES.md](theming/DEPENDENCIES.md) |
+| [`theming`](theming) | pywal16 (`wal`) and its reload hooks, plus the theming of apps with no other config here: btop, fastfetch, Firefox, GTK, Qt (qtengine), Vesktop, Vicinae | [theming/DEPENDENCIES.md](theming/DEPENDENCIES.md) |
 | [`zsh`](zsh) | `~/.zshrc` (Oh My Zsh), the starship prompt (`starship.toml`) and `LS_COLORS` | [zsh/DEPENDENCIES.md](zsh/DEPENDENCIES.md) |
 | [`ghostty`](ghostty) | The Ghostty terminal and its cursor shader | [ghostty/DEPENDENCIES.md](ghostty/DEPENDENCIES.md) |
 | [`nvim`](nvim) | Neovim (lazy.nvim, LSP via Mason, treesitter) | [nvim/DEPENDENCIES.md](nvim/DEPENDENCIES.md) |
@@ -52,7 +52,7 @@ Order:
 4. **`nvim`**: the first launch downloads plugins, parsers and language servers.
 5. **`hyprland`**: its doc's Required table covers the whole session, including the apps the other modules configure. The monitor names in `hyprland.lua` and `modules/roles.lua` belong to the original machine; on another machine, replace them with the output of `hyprctl monitors` (or leave the catch-all rule to handle every monitor).
 6. **`qs`**: the desktop shell. Needs the `hyprland` module, which starts it and points it at this repo's files.
-7. **`theming`, the remaining packages** (`firefox`, `gtk`, `qtengine`, `vesktop`, `vicinae`): stow only those whose app is installed, and do each one's manual step in the table.
+7. **`theming`, the remaining packages** (`btop`, `fastfetch`, `firefox`, `gtk`, `qtengine`, `vesktop`, `vicinae`): stow only those whose app is installed, and do each one's manual step in the table.
 8. **Apply a colorscheme**, which every stowed hook then picks up:
    ```sh
    wal --theme wisteria-dusk -o ~/.config/wal/post-wal.sh
