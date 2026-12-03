@@ -8,7 +8,7 @@ Arch / CachyOS desktop: Hyprland with a Quickshell desktop shell, Ghostty, zsh a
 | [`zsh`](zsh) | `~/.zshrc` (Oh My Zsh), the starship prompt (`starship.toml`) and `LS_COLORS` | [zsh/DEPENDENCIES.md](zsh/DEPENDENCIES.md) |
 | [`ghostty`](ghostty) | The Ghostty terminal and its cursor shader | [ghostty/DEPENDENCIES.md](ghostty/DEPENDENCIES.md) |
 | [`nvim`](nvim) | Neovim (lazy.nvim, LSP via Mason, treesitter) | [nvim/DEPENDENCIES.md](nvim/DEPENDENCIES.md) |
-| [`hyprland`](hyprland) | Hyprland (Lua config), hypridle, the Vicinae launcher and the session's autostarts | [hyprland/DEPENDENCIES.md](hyprland/DEPENDENCIES.md) |
+| [`hyprland`](hyprland) | Hyprland (Lua config), the Vicinae launcher and the session's autostarts | [hyprland/DEPENDENCIES.md](hyprland/DEPENDENCIES.md) |
 | [`qs`](qs) | The desktop shell, built with Quickshell: a floating bar with the Hyprland workspaces, the time and what's playing, volume and brightness OSDs, notifications, and the polkit password prompt | [qs/DEPENDENCIES.md](qs/DEPENDENCIES.md) |
 
 Every module works on its own. The app modules read pywal16's output in `~/.cache/wal/` when it exists and fall back to default colors when it doesn't, so `theming` is optional.
